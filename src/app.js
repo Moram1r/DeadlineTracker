@@ -5,7 +5,7 @@ import { openEditDialog } from './ui/edit-dialog.js';
 import { openTagsDialog } from './ui/tags-dialog.js';
 import { showToast } from './ui/toast.js';
 
-function qs(id { return document.getElementById(id); }
+function qs(id) { return document.getElementById(id); }
 
 function setTabSelected(view) {
   const a = qs('tabActive');
