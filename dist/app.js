@@ -33,7 +33,7 @@
     if (!task.text || !task.text.trim()) errors.text = 'Введите текст задачи';
     if (!task.dueDate) errors.dueDate = 'Выберите дату';
     if (!task.tagId) errors.tagId = 'Выберите тег';
-    if (task.text && task.text.length > 200) errors.text = 'Не более 200 символов';
+    if (task.text && task.text.length > 100) errors.text = 'Не более 100 символов';
     return { ok: Object.keys(errors).length === 0, errors };
   }
   function createTag({ name, priority = 100, color }) {
@@ -90,7 +90,7 @@
 
   // sort.js
   function sortByDate(tasks) { return [...tasks].sort((a, b) => a.dueDate === b.dueDate ? (a.createdAt || '').localeCompare(b.createdAt || '') : a.dueDate.localeCompare(b.dueDate)); }
-  function sortByTagAsc(tasks, tagsById) { const pr = (id) => (tagsById[id]?.priority ?? 1e9); return [...tasks].sort((a, b) => { const pa = pr(a.tagId); const pb = pr(b.tagId); if (pa !== pb) return pa - pb; if (a.dueDate !== b.dueDate) return a.dueDate.localeCompare(b.dueDate); return (a.createdAt || '').localeCompare(b.createdAt || ''); }); }
+  function sortByTagAsc(tasks, tagsById) { const pr = (id) => (tagsById[id]?.priority ?? 1e9); return [...tasks].sort((a, b) => { const pa = pr(a.tagId); const pb = pr(b.tagId); if (pa !== pb) return pb - pa; if (a.dueDate !== b.dueDate) return a.dueDate.localeCompare(b.dueDate); return (a.createdAt || '').localeCompare(b.createdAt || ''); }); }
   function sortByTagDesc(tasks, tagsById) { const pr = (id) => (tagsById[id]?.priority ?? -1e9); return [...tasks].sort((a, b) => { const pa = pr(a.tagId); const pb = pr(b.tagId); if (pa !== pb) return pb - pa; if (a.dueDate !== b.dueDate) return a.dueDate.localeCompare(b.dueDate); return (a.createdAt || '').localeCompare(b.createdAt || ''); }); }
 
   // ui/add-form.js
@@ -239,7 +239,7 @@
   }
 
   // app.js
-  function qs(id) { return document.getElementById(id); }
+  function qs(id { return document.getElementById(id); }
   function setTabSelected(view) { const a = qs('tabActive'); const c = qs('tabCompleted'); if (!a || !c) return; a.setAttribute('aria-selected', String(view === 'active')); c.setAttribute('aria-selected', String(view === 'completed')); }
   function render() {
     const sortSelect = qs('sortSelect'); if (sortSelect) sortSelect.value = state.sortMode;
