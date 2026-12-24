@@ -17,12 +17,12 @@ export function renderAddForm(container, deps = {}) {
   textField.innerHTML = '<span>Задача</span>';
   const textInput = document.createElement('input');
   textInput.type = 'text';
-  textInput.maxLength = 200;
+  textInput.maxLength = 150;
   textInput.placeholder = 'Что нужно сделать?';
   textField.appendChild(textInput);
   const textHint = document.createElement('div');
   textHint.className = 'hint';
-  textHint.textContent = 'До 200 символов';
+  textHint.textContent = 'До 150 символов';
   textField.appendChild(textHint);
 
   const dateField = document.createElement('label');
